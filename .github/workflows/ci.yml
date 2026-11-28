@@ -35,6 +35,11 @@ jobs:
           rm -rf "$TAP_DIR"
           cp -R "$GITHUB_WORKSPACE" "$TAP_DIR"
 
+      # Homebrew 7 refuses to load formulae from a third-party tap until it's
+      # trusted ("Refusing to load formula … from untrusted tap").
+      - name: Trust the tap
+        run: brew trust monstrous-media/tap
+
       - name: brew style
         run: brew style monstrous-media/tap
 
