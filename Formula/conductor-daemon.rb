@@ -9,6 +9,12 @@
 class ConductorDaemon < Formula
   desc "Multi-protocol input mapping engine daemon and control CLI"
   homepage "https://getconductor.app"
+  # Default url = the Linux x86_64 build; macOS overrides it below. A default
+  # (not one inside on_linux/on_intel) gives every OS/arch a url: `brew tap`
+  # loads the formula for all of them and rejected it for arm64_linux
+  # ("formula requires at least a URL") on a first tap.
+  url "https://github.com/monstrous-media/conductor/releases/download/v0.2.0/conductor-daemon-x86_64-unknown-linux-gnu.tar.gz"
+  sha256 "3f378518f2ba79f05eec75efbb3788a51d2c50311bdd09f3691ffce7d33f7c3b"
   license "MIT"
 
   livecheck do
@@ -27,11 +33,9 @@ class ConductorDaemon < Formula
     end
   end
 
+  # Linux: x86_64 only (there is no aarch64-linux build).
   on_linux do
-    on_intel do
-      url "https://github.com/monstrous-media/conductor/releases/download/v0.2.0/conductor-daemon-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "3f378518f2ba79f05eec75efbb3788a51d2c50311bdd09f3691ffce7d33f7c3b"
-    end
+    depends_on arch: :x86_64
   end
 
   def install
